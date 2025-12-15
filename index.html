@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace la página responsive -->
+    <title>Proyecto 10: Pestañas</title> <!-- Título que aparece en la pestaña del navegador -->
+    <link rel="stylesheet" href="styles.css"> <!-- Enlace al archivo CSS externo -->
+
+</head>
+<body>
+    <!-- Contenedor principal que envuelve todo el componente -->
+    <div class="container">
+        
+        <!-- Contenedor de los botones de pestañas -->
+        <div class="tabs">
+            <!-- Botones de pestañas - cada uno tiene un atributo data-tab que referencia el contenido -->
+            <button class="tab active" data-tab="tab1">Primera</button> <!-- Pestaña activa por defecto -->
+            <button class="tab" data-tab="tab2">Segunda</button>        <!-- Segunda pestaña -->
+            <button class="tab" data-tab="tab3">Tercera</button>        <!-- Tercera pestaña -->
+            <button class="tab" data-tab="tab4">Cuarta</button>         <!-- Cuarta pestaña -->
+        </div>
+        
+        <!-- Contenido de las pestañas - cada div corresponde a una pestaña -->
+        <div id="tab1" class="tab-content active">  <!-- Contenido de la primera pestaña (activo por defecto) -->
+            <h2>Primera Pestaña</h2>                <!-- Título del contenido -->
+            <p>Este es el contenido de la primera pestaña. Está activa por defecto.</p> <!-- Texto del contenido -->
+        </div>
+        
+        <div id="tab2" class="tab-content">         <!-- Contenido de la segunda pestaña -->
+            <h2>Segunda Pestaña</h2>                <!-- Título del contenido -->
+            <p>Este es el contenido de la segunda pestaña.</p> <!-- Texto del contenido -->
+        </div>
+        
+        <div id="tab3" class="tab-content">         <!-- Contenido de la tercera pestaña -->
+            <h2>Tercera Pestaña</h2>                <!-- Título del contenido -->
+            <p>Este es el contenido de la tercera pestaña.</p> <!-- Texto del contenido -->
+        </div>
+        
+        <div id="tab4" class="tab-content">         <!-- Contenido de la cuarta pestaña -->
+            <h2>Cuarta Pestaña</h2>                 <!-- Título del contenido -->
+            <p>Este es el contenido de la cuarta pestaña.</p>  <!-- Texto del contenido -->
+        </div>
+    </div>
+
+    <!-- Script JavaScript que controla la funcionalidad de las pestañas -->
+    <script>
+        // Espera a que el DOM esté completamente cargado antes de ejecutar el código
+        document.addEventListener('DOMContentLoaded', function() {
+            // Selecciona todos los elementos con la clase 'tab' (los botones de pestañas)
+            const tabs = document.querySelectorAll('.tab');
+            
+            // Itera sobre cada pestaña y añade un event listener
+            tabs.forEach(tab => {
+                // Añade un evento de clic a cada pestaña
+                tab.addEventListener('click', function() {
+                    // PRIMER PASO: Actualizar la apariencia de las pestañas
+                    // Remueve la clase 'active' de todas las pestañas
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // SEGUNDO PASO: Marcar la pestaña clickeada como activa
+                    // Añade la clase 'active' a la pestaña que se hizo clic
+                    this.classList.add('active');
+                    
+                    // TERCER PASO: Obtener qué contenido mostrar
+                    // Obtiene el ID del contenido desde el atributo data-tab
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // CUARTO PASO: Ocultar todos los contenidos
+                    // Selecciona todos los elementos de contenido y remueve la clase 'active'
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // QUINTO PASO: Mostrar el contenido correspondiente
+                    // Encuentra el contenido por ID y añade la clase 'active' para mostrarlo
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
